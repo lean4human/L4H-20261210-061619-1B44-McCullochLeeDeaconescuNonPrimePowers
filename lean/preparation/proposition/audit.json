@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural numbers zero and one and all prime powers are excluded by the premises. Primes themselves are excluded by exponent one.",
+      "clause": "eligible-order-quantifier",
+      "conclusion": "For each eligible k the target asks for a witness whose dividing-order proportion is strictly above a half.",
+      "definitions": "The integers strictly greater than one in the paper identify the same order parameters as the corresponding natural numbers.",
+      "dependencies": "Question 6.1(3) supplies the order range. Definition 2.1 and Proposition 2.5 explain the strict-bound formulation.",
+      "hypotheses": "The target first requires 1 < k and then excludes all representations of k as a positive power of a prime.",
+      "nonvacuity": "The order six is eligible and the source gives A5 as a strict witness, so the review tests an actual input of the universal claim.",
+      "quantifiers": "The outer binder ranges over every k and places the choice of group after the arithmetic hypotheses.",
+      "scope_and_credit": "McCulloch and Lee ask the universal question. Deaconescu receives credit for the underlying fixed-order solubility conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent zero is ruled out and exponent one is included. A product of equal primes is a prime power and falls outside the target.",
+      "clause": "prime-power-exclusion",
+      "conclusion": "The implication applies only when no positive prime power equals k, exactly as required by the first sentence.",
+      "definitions": "A prime power has a prime base and a positive integer exponent. The Lean fragment uses Nat.Prime, 0 < a, and ordinary natural powers.",
+      "dependencies": "The interpretation uses the standard prime-power definition and the same arithmetic scope in Question 6.1(3) and Theorem 4.4(1).",
+      "hypotheses": "Both witnesses p and a are natural numbers. The definition uses the standard integer meaning of prime power and the same integer exponent appears explicitly in the Theorem 4.4 citation.",
+      "nonvacuity": "The product of the distinct primes two and three satisfies this exclusion, providing an eligible test order.",
+      "quantifiers": "The inner existence ranges over both the base and the exponent for the same k. Negating it excludes every such representation.",
+      "scope_and_credit": "The prime-power exclusion is part of McCulloch and Lee’s question and limits the target even where some prime powers have known counterexamples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite groups are nonempty because they contain the identity. Replacing a finite group by an isomorphic group on a finite type preserves the conditions.",
+      "clause": "finite-nonsolvable-group",
+      "conclusion": "A finite nonsolvable witness must satisfy the following strict cardinality inequality for the given k.",
+      "definitions": "Finite G and the negation of Group.IsSolvable express precisely the finite nonsolvable group class of Definition 2.1.",
+      "dependencies": "Definition 2.1 quantifies over finite nonsolvable groups. Corollary 2.7 gives a possible reduction to monolithic quotients.",
+      "hypotheses": "The witness depends on the eligible k. Its group structure provides the identity and element orders required for counting.",
+      "nonvacuity": "A5 lies in the witness domain and the example after Proposition 2.3 witnesses a specific eligible order.",
+      "quantifiers": "A group type and a group structure are existentially chosen for each k, with the structure used in the subsequent predicates.",
+      "scope_and_credit": "The witness class follows McCulloch and Lee. The infinite monolithic family in Question 6.1(5) belongs to a separate target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An equality of twice the subtype cardinality with the group cardinality fails the strict threshold, as in the displayed inequality.",
+      "clause": "dividing-order-majority",
+      "conclusion": "Multiplication by twice the positive denominator gives the exact strict inequality in the Lean target.",
+      "definitions": "The numerator is the cardinality of elements g for which orderOf g divides k. The denominator is the cardinality of G.",
+      "dependencies": "The counted set comes from Definition 2.1 at S=G. Only finite cardinalities and positivity are used to clear the denominator.",
+      "hypotheses": "Since the group is finite both natural cardinalities count finite sets, and the identity ensures a positive denominator.",
+      "nonvacuity": "For k=6 the reported A5 counts yield 36 qualifying elements out of 60, an instance of the strict inequality.",
+      "quantifiers": "The subtype counts all elements of the chosen G satisfying the dividing-order condition for the same k.",
+      "scope_and_credit": "The proportion is McCulloch and Lee’s rho_k, counting dividing orders as their reduction for Deaconescu’s exact-order conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The word “least” in Conjecture 1.1 includes exact equality. Counting the identity in the dividing-order proportion makes the change to a strict inequality valid.",
+      "clause": "threshold-and-exact-order",
+      "conclusion": "An exact-order counterexample at least half gives a dividing-order witness strictly above half. The equality of suprema supplies an exact-order witness strictly above half from a strict dividing-order bound.",
+      "definitions": "The paper uses order equal to k for its exact-order proportion and order dividing k for rho_k. The supremum used for the target is the dividing-order supremum.",
+      "dependencies": "Conjecture 1.1 and the note following Proposition 2.5(2) give both threshold directions. Proposition 2.3 underlies their equality of suprema.",
+      "hypotheses": "As k>1, the identity has order one, so its contribution to the dividing-order count is outside the exact-order count.",
+      "nonvacuity": "Finite nonsolvable groups exist and the two proportions are bounded. A strict supremum bound gives a witness without requiring attainment.",
+      "quantifiers": "For fixed eligible k, the supremum is over all finite nonsolvable groups. A strict bound above one half requires some witness above one half.",
+      "scope_and_credit": "Question 6.1(3) uses this failure criterion. The frozen Lean proposition expresses the dividing-order formulation supported by McCulloch and Lee.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f5d87e929e7bb9f736094d854fd4bfdbcbdbfadc6c194bf8712b91df5be965bc",
+  "repository": "lean4human/L4H-20261210-061619-1B44-McCullochLeeDeaconescuNonPrimePowers",
+  "reviewer_operation": "site-review-8q49QHzOugaVVs_WwmMsRCBIkBtDZLq-_3tX8lGKb-I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target.lean preserve Question 6.1(3), first sentence, with all of the order-domain restrictions and the finite nonsolvable witness for each order. Definition 2.1 fixes the counted set, the positive denominator and the supremum domain. Proposition 2.5(2) together with the identity-element observation transfers the exact-order threshold in both directions. Proposition 2.5(3), the example after Proposition 2.3 and Corollary 3.11 justify the reduction stated in the README. The diagonal is a settled prime-power case by Theorem 4.4(1). The second sentence’s broader pair classification is preserved in the statement as related scope and is separately located for follow-up. The claim is an open question in the cited paper version.",
+  "source_digest": "57166e248be63859dda2f3ec27d241e976625dd39c69f0de64efaf3ecb9cd860",
+  "target_id": "proposition"
+}

@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is $\\epsilon_k>1/2$ for every integer $k>1$ that is not a prime power?",
+      "id": "eligible-order-quantifier",
+      "lean_fragment": "∀ k : ℕ, 1 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a prime power is a number of the form $p^a$ with $p$ prime and $a\\ge 1$.",
+      "id": "prime-power-exclusion",
+      "lean_fragment": "(¬ ∃ p a : ℕ, Nat.Prime p ∧ 0 < a ∧ k = p ^ a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does each such $k$ admit a finite nonsolvable group $G$ with $\\rho_k(G)>1/2$?",
+      "id": "finite-nonsolvable-group",
+      "lean_fragment": "∃ (G : Type) (groupG : Group G),\n      letI := groupG\n      Finite G ∧ ¬ Group.IsSolvable G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho_k(G)=\\frac{\\bigl|\\{g\\in G\\colon o(g)\\mid k\\}\\bigr|}{|G|},",
+      "id": "dividing-order-majority",
+      "lean_fragment": "Nat.card G < 2 * Nat.card {g : G // orderOf g ∣ k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "By Proposition 2.5(2), the same supremum is obtained using the proportion of elements of exact order $k$. Thus the strict inequality is also equivalent to a counterexample at $k$ to Deaconescu’s Conjecture 1.1, whose threshold is at least half for exact order.",
+      "id": "threshold-and-exact-order",
+      "lean_fragment": "Nat.card G < 2 * Nat.card {g : G // orderOf g ∣ k}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b1106e68e9221c6cb403eb050c5e34d0f8400d71",
+  "reading": {
+    "en": {
+      "contribution": "This registration states the first sentence of Question 6.1(3) as a uniform existence proposition. It represents strict majority by a natural cardinality inequality. The second sentence supplies the reduced domain and the related classification question.",
+      "credit": "Ryan McCulloch and Lee Tae Young posed Question 6.1(3) in arXiv:2602.19340v2. They credit the original solubility conjecture to M. Deaconescu via reference [19], Problem 21.43. Their results establish the cited partial cases.",
+      "motivation": "Question 6.1(3) asks whether every eligible order that is not a prime power admits a counterexample to the Deaconescu solubility threshold. Known examples cover the eligible orders with a factor of two or three and isolate the remaining distinct-prime products.",
+      "statement": "Is $\\epsilon_k>1/2$ for every integer $k>1$ that is not a prime power? Equivalently, does each such $k$ admit a finite nonsolvable group $G$ with $\\rho_k(G)>1/2$?\n\nThe universal question reduces to asking whether $\\epsilon_{pq}>1/2$ for every pair of distinct primes $p,q>3$. The paper handles the eligible $k$ divisible by $2$ or $3$, and any other eligible $k$ is divisible by such a product $pq$. If the universal answer is negative, the paper’s follow-up asking which pairs satisfy the inequality is a further classification problem. For $p=q>3$, Theorem 4.4(1) already gives $\\epsilon_{p^2}\\le 1/2$.",
+      "title": "McCulloch and Lee’s Question 6.1(3) on Deaconescu’s conjecture outside prime powers"
+    },
+    "zh": {
+      "contribution": "冻结命题形式化问题 6.1(3) 首句，用自然数基数不等式表示有限不可解群中阶整除给定参数的元素严格过半。题面也交代素数对归约与进一步分类的关系。",
+      "credit": "Ryan McCulloch 与 Lee Tae Young 在 arXiv:2602.19340v2 提出问题 6.1(3)，并通过文献 [19] 的问题 21.43 将原可解性猜想归于 M. Deaconescu。论文给出了本题所引的若干部分情形。",
+      "motivation": "问题 6.1(3) 问每个大于一的非素数幂阶参数是否都有反例。论文处理了含素因子二或三的合格阶参数，留下两个大于三的不同素数之积的情形。",
+      "statement": "对每个不是素数幂的整数 $k>1$，是否都有 $\\epsilon_k>1/2$？等价地，对每个这样的 $k$，是否都存在有限不可解群 $G$，使得 $\\rho_k(G)>1/2$？\n\n这个全称问题可归约为判断对任意两个不同的素数 $p,q>3$ 是否都有 $\\epsilon_{pq}>1/2$。论文已处理被 $2$ 或 $3$ 整除的合条件整数 $k$，其余合条件整数都被某个这样的乘积 $pq$ 整除。若全称问题的答案是否定的，原文进一步问哪些素数对满足该不等式，这仍是一个分类问题。若 $p=q>3$，定理 4.4(1) 已给出 $\\epsilon_{p^2}\\le 1/2$。",
+      "title": "McCulloch 与 Lee 的问题 6.1(3) 中德亚科内斯库猜想的非素数幂情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061619-1B44-McCullochLeeDeaconescuNonPrimePowers",
+  "review_scope": {
+    "boundary_cases": "The value k=1 and all positive prime powers are outside the hypotheses. Equal primes give a prime square covered by Theorem 4.4(1). An exact-order proportion equal to one half already refutes Conjecture 1.1 at k because the identity adds an element to the dividing-order count when k>1.",
+    "correspondence": {
+      "conclusion": "There exists such a group for each eligible k, with cardinality strictly less than twice the cardinality of the subtype of elements whose order divides k.",
+      "correspondence": "The group has positive cardinality. Clearing the denominator of the strict half bound yields the Lean inequality. The supremum strictly exceeding a half is equivalent to a witness above that threshold; Proposition 2.5(2) and the identity-element observation connect this to exact-order counterexamples.",
+      "definitions": "Definition 2.1 with S equal to G gives the proportion of elements whose order divides k and its supremum over finite nonsolvable groups. A prime power uses a prime base and a positive integral exponent; the Lean binders encode both as natural numbers.",
+      "hypotheses": "For each natural k greater than one, exclude k equal to p raised to a positive natural exponent for any prime p. The witness must have a group structure, be finite, and be nonsolvable.",
+      "reviewer": "site-review-8q49QHzOugaVVs_WwmMsRCBIkBtDZLq-_3tX8lGKb-I",
+      "scope": "The target is the universal assertion in the first sentence of Question 6.1(3). The second sentence asks for the qualifying pairs, and the universal assertion reduces to its all-distinct-pairs case. The related Question 2.4(2) asks for the broader classification of orders.",
+      "source_statement": "Question 6.1(3), printed and PDF page 29 of arXiv:2602.19340v2, first asks whether Deaconescu’s conjecture fails for every integer greater than one that is not a prime power."
+    },
+    "dependencies": "The Lean file imports Mathlib for natural primality and powers, finite cardinality, group solvability, and element order. Definition 2.1, Propositions 2.3 and 2.5, and Corollary 3.11 justify the source correspondence and the reduction stated in the introduction to the question.",
+    "domains": "The source positive integer range above one is represented by natural k with 1 < k. Finite groups can be transported to finite types in the chosen universe while preserving order, cardinality, and solvability.",
+    "nonvacuity": "The order k=6 satisfies the arithmetic hypotheses, and the example after Proposition 2.3 gives A5 with dividing-order proportion three fifths. The nonsolvable group domain is nonempty and the proportions are bounded by one.",
+    "preparer": "site-publication-b1106e68e9221c6cb403eb050c5e34d0f8400d71",
+    "reviewer": "site-review-8q49QHzOugaVVs_WwmMsRCBIkBtDZLq-_3tX8lGKb-I",
+    "source_sha256": "57166e248be63859dda2f3ec27d241e976625dd39c69f0de64efaf3ecb9cd860",
+    "target_digest": "fcce52d509e5c74af5c3be6f957517cf8d1a51366aa0362727d3a679d27202c9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ryan McCulloch",
+      "Lee Tae Young"
+    ],
+    "locator": "§6, Question 6.1(3), printed p. 29 (PDF p. 29). The universal question and its reduction to products of two distinct primes.",
+    "path": "README.md",
+    "prior_credit": "McCulloch and Lee attribute Conjecture 1.1 to M. Deaconescu and pose Question 6.1(3). The example following Proposition 2.3 gives $\\epsilon_6>1/2$. Corollary 3.11 gives $\\epsilon_{2p}>1/2$ and $\\epsilon_{3p}>1/2$ for primes $p>3$. By Proposition 2.5(3) this covers every non-prime-power $k>1$ divisible by $2$ or $3$. Table 4 records positive examples for $k=35,91,155$ in the remaining range. Theorem 4.4(1) settles the equal-prime case by giving $\\epsilon_{p^2}\\le 1/2$ for primes $p>3$.",
+    "revision": "b1106e68e9221c6cb403eb050c5e34d0f8400d71",
+    "sha256": "57166e248be63859dda2f3ec27d241e976625dd39c69f0de64efaf3ecb9cd860"
+  },
+  "source_digest": "57166e248be63859dda2f3ec27d241e976625dd39c69f0de64efaf3ecb9cd860",
+  "sources": {
+    "README.md": {
+      "sha256": "57166e248be63859dda2f3ec27d241e976625dd39c69f0de64efaf3ecb9cd860"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- McCulloch and Lee, Question 6.1(3). The strict proportion bound\nis written as a cardinality inequality. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 < k →\n    (¬ ∃ p a : ℕ, Nat.Prime p ∧ 0 < a ∧ k = p ^ a) →\n    ∃ (G : Type) (groupG : Group G),\n      letI := groupG\n      Finite G ∧ ¬ Group.IsSolvable G ∧\n        Nat.card G < 2 * Nat.card {g : G // orderOf g ∣ k}\n",
+    "state": "preparing",
+    "target_digest": "fcce52d509e5c74af5c3be6f957517cf8d1a51366aa0362727d3a679d27202c9"
+  },
+  "target_id": "proposition"
+}
