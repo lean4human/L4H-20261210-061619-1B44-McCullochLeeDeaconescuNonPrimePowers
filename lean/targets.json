@@ -24,6 +24,30 @@
           "value": "结合论文对素数幂情形的结论，肯定答案将完整确定德亚科内斯库猜想在哪些整数上失效。"
         }
       },
+      "review": {
+        "boundary_cases": "The value k=1 and all positive prime powers are outside the hypotheses. Equal primes give a prime square covered by Theorem 4.4(1). An exact-order proportion equal to one half already refutes Conjecture 1.1 at k because the identity adds an element to the dividing-order count when k>1.",
+        "correspondence": {
+          "conclusion": "There exists such a group for each eligible k, with cardinality strictly less than twice the cardinality of the subtype of elements whose order divides k.",
+          "correspondence": "The group has positive cardinality. Clearing the denominator of the strict half bound yields the Lean inequality. The supremum strictly exceeding a half is equivalent to a witness above that threshold; Proposition 2.5(2) and the identity-element observation connect this to exact-order counterexamples.",
+          "definitions": "Definition 2.1 with S equal to G gives the proportion of elements whose order divides k and its supremum over finite nonsolvable groups. A prime power uses a prime base and a positive integral exponent; the Lean binders encode both as natural numbers.",
+          "hypotheses": "For each natural k greater than one, exclude k equal to p raised to a positive natural exponent for any prime p. The witness must have a group structure, be finite, and be nonsolvable.",
+          "reviewer": "site-review-8q49QHzOugaVVs_WwmMsRCBIkBtDZLq-_3tX8lGKb-I",
+          "scope": "The target is the universal assertion in the first sentence of Question 6.1(3). The second sentence asks for the qualifying pairs, and the universal assertion reduces to its all-distinct-pairs case. The related Question 2.4(2) asks for the broader classification of orders.",
+          "source_statement": "Question 6.1(3), printed and PDF page 29 of arXiv:2602.19340v2, first asks whether Deaconescu’s conjecture fails for every integer greater than one that is not a prime power."
+        },
+        "dependencies": "The Lean file imports Mathlib for natural primality and powers, finite cardinality, group solvability, and element order. Definition 2.1, Propositions 2.3 and 2.5, and Corollary 3.11 justify the source correspondence and the reduction stated in the introduction to the question.",
+        "domains": "The source positive integer range above one is represented by natural k with 1 < k. Finite groups can be transported to finite types in the chosen universe while preserving order, cardinality, and solvability.",
+        "evidence": {
+          "audit_sha256": "bc2536b8682f7d830db243a248347ff98037629937a140d54ee649f4a6a2bd21",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f5d87e929e7bb9f736094d854fd4bfdbcbdbfadc6c194bf8712b91df5be965bc"
+        },
+        "nonvacuity": "The order k=6 satisfies the arithmetic hypotheses, and the example after Proposition 2.3 gives A5 with dividing-order proportion three fifths. The nonsolvable group domain is nonempty and the proportions are bounded by one.",
+        "preparer": "site-publication-b1106e68e9221c6cb403eb050c5e34d0f8400d71",
+        "reviewer": "site-review-8q49QHzOugaVVs_WwmMsRCBIkBtDZLq-_3tX8lGKb-I",
+        "source_sha256": "57166e248be63859dda2f3ec27d241e976625dd39c69f0de64efaf3ecb9cd860",
+        "target_digest": "fcce52d509e5c74af5c3be6f957517cf8d1a51366aa0362727d3a679d27202c9"
+      },
       "source": {
         "authors": [
           "Ryan McCulloch",
@@ -35,7 +59,7 @@
         "revision": "b1106e68e9221c6cb403eb050c5e34d0f8400d71",
         "sha256": "57166e248be63859dda2f3ec27d241e976625dd39c69f0de64efaf3ecb9cd860"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fcce52d509e5c74af5c3be6f957517cf8d1a51366aa0362727d3a679d27202c9"
     }
   }
